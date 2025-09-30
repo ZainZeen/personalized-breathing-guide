@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个性化呼吸引导 | 全世界首个基于个人呼吸时长的科学呼吸练习</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="全世界第一个根据不同人呼吸时长来设定呼吸引导的网页！通过科学测试您的个人呼吸节奏，定制专属的呼吸练习方案，包括生理性叹息、盒式呼吸、4-7-8呼吸法等，让每一次呼吸都更有效。">
+    <meta name="keywords" content="个性化呼吸引导,呼吸时长测试,个人呼吸节奏,科学呼吸练习,生理性叹息,盒式呼吸,4-7-8呼吸法,共振呼吸,压力缓解,睡眠改善,专注力提升,择恩">
+    <meta name="author" content="择恩">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="zh-CN">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://zeenzeen.com/breath/">
+    <meta property="og:title" content="个性化呼吸引导 | 全世界首个基于个人呼吸时长的科学呼吸练习">
+    <meta property="og:description" content="全世界第一个根据不同人呼吸时长来设定呼吸引导的网页！通过科学测试您的个人呼吸节奏，定制专属的呼吸练习方案。">
+    <meta property="og:site_name" content="择恩">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://zeenzeen.com/breath/">
+    <meta property="twitter:title" content="个性化呼吸引导 | 全世界首个基于个人呼吸时长的科学呼吸练习">
+    <meta property="twitter:description" content="全世界第一个根据不同人呼吸时长来设定呼吸引导的网页！通过科学测试您的个人呼吸节奏，定制专属的呼吸练习方案。">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://zeenzeen.com/breath/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <!-- 引入外部资源 -->
+    <script src="/assets/js/tailwind.min.js"></script>
+    <link href="/assets/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 百度统计 -->
+    <script>
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?f43ba70296abba6409f07e737c671932";
+      var s = document.getElementsByTagName("script")[0]; 
+      s.parentNode.insertBefore(hm, s);
+    })();
+    </script>
+    
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        accent: '#8B5CF6',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                },
+            }
+        }
+    </script>
+    
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .bg-gradient-calm {
+                background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 50%, #eff6ff 100%);
+            }
+        }
+    </style>
+    
+    <style>
+        /* 自定义动画和基础样式 */
+        body {
+            overflow-x: hidden;
+        }
+        
+        .breathing-circle {
+            transform-origin: center;
+            transition: transform 0.1s ease-in-out;
+        }
+        
+        .mode-card {
+            transition: all 0.3s ease;
+        }
+        
+        .mode-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .mode-card.active {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-gradient-calm min-h-screen font-sans text-dark">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="https://zeenzeen.com" class="flex items-center space-x-2 hover:opacity-80 transition-opacity">
+                <i class="fa fa-home text-primary text-2xl"></i>
+                <h1 class="text-xl md:text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">个性化呼吸引导</h1>
+            </a>
+            <nav class="flex items-center space-x-4">
+                <button id="settings-btn" class="flex items-center space-x-1 text-dark/70 hover:text-primary transition-colors">
+                    <i class="fa fa-cog"></i>
+                    <span class="hidden md:inline">设置</span>
+                </button>
+                <button id="info-btn" class="flex items-center space-x-1 text-dark/70 hover:text-primary transition-colors">
+                    <i class="fa fa-info-circle"></i>
+                    <span class="hidden md:inline">关于</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 pt-24 pb-16">
+        <!-- 页面标题和简介 -->
+        <section class="text-center mb-8 max-w-3xl mx-auto">
+            <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold mb-4 text-shadow">个性化呼吸引导</h2>
+        </section>
+        
+        <!-- 呼吸模式选择下拉框 -->
+        <section class="mb-2">
+            <div class="max-w-md mx-auto">
+                <label for="breathing-mode-select" class="block text-sm font-medium text-dark mb-2">选择呼吸模式（不同呼吸模式介绍，看页面下方）</label>
+                <select id="breathing-mode-select" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white shadow-sm">
+                    <option value="sigh">【放松/专注】生理性叹息</option>
+                    <option value="box">【缓解压力】盒式呼吸法</option>
+                    <option value="478">【放松/睡眠】4-7-8呼吸法</option>
+                    <option value="resonance">【稳定情绪】共振呼吸法</option>
+                </select>
+            </div>
+        </section>
+        
+        
+        <!-- 呼吸引导圆圈区域（增大尺寸） -->
+        <section class="flex flex-col justify-center items-center min-h-[500px] md:min-h-[600px] mb-2 relative">
+            <!-- 计时器显示 -->
+            <div class="text-center mb-2">
+                <div id="timer-display" class="text-3xl font-bold text-primary/80">0</div>
+            </div>
+            <div id="circle-container" class="relative w-[90vw] h-[90vw] max-w-[600px] max-h-[600px] flex items-center justify-center">
+                <!-- 呼吸引导圆圈（增大尺寸，移除外部圆环） -->
+                <div id="breathing-circle" class="breathing-circle bg-primary/20 rounded-full w-[80%] h-[80%] flex flex-col items-center justify-center shadow-lg border-2 border-primary/30">
+                    <!-- 呼吸方式图标（新增） -->
+                    <div id="breath-icon" class="text-4xl mb-2">
+                        <svg t="1759117384740" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="15201" width="64" height="64" style="color: white; fill: white;">
+                            <path d="M495.9232 805.49888q-1.5872 13.0048-11.42784 21.68832-9.78944 8.64256-22.77376 8.64256-2.42688 0-4.23936-0.24576l-89.9072-10.55744q-48.18944-5.69344-87.3472-33.56672-39.17824-27.88352-60.23168-71.48544-21.16608-43.64288-18.69824-91.63776 2.47808-47.99488 28.01664-89.1904l241.0496-390.07232q7.4752-12.25728 21.44256-15.54432 13.86496-3.26656 25.91744 4.1984 12.26752 7.4752 15.54432 21.43232 3.26656 13.8752-4.23936 26.0096l-241.2032 390.144q-16.18944 26.19392-17.75616 56.576-1.56672 30.38208 11.83744 58.09152 13.39392 27.6992 38.21568 45.3632 24.81152 17.64352 55.3984 21.25824l90.2144 10.5984q14.08 1.7408 22.90688 12.82048 8.88832 11.1616 7.29088 25.32352l-0.02048 0.1536z m277.47328-51.968Q754.31936 788.48 722.15552 810.2912q-32.9728 22.35392-67.0208 22.35392-0.96256 0-2.42688-0.08192l-0.64512-0.03072h-0.33792l-0.32768-0.01024q-25.14944-1.05472-44.99456-14.91968-19.6608-13.74208-30.17728-37.35552-19.10784-42.98752-69.69344-55.62368-16.77312-4.1984-35.15392-4.56704-9.48224-0.2048-16.05632 0.53248-14.04928 1.59744-25.21088-7.168-11.20256-8.8064-12.9536-22.92736-1.75104-14.19264 7.04512-25.40544 8.76544-11.1616 22.92736-12.91264 20.69504-2.56 44.544 0 28.18048 3.03104 53.48352 12.6976 66.46784 25.36448 93.99296 87.35744 4.8128 10.8544 14.78656 11.43808h1.19808q12.92288 0 28.27264-10.27072 18.18624-12.15488 29.46048-32.9216 11.91936-21.88288 11.80672-46.8992-0.1536-36.84352-27.05408-75.08992-8.2944-11.66336-5.8368-25.78432 2.43712-13.98784 14.0288-22.24128 11.66336-8.31488 25.78432-5.84704 13.98784 2.43712 22.29248 14.11072 33.37216 47.42144 38.64576 98.0992 5.34528 51.42528-19.10784 96.6656l-0.03072 0.0512z" p-id="15202"></path>
+                        </svg>
+                    </div>
+                    <span id="breath-text" class="text-white font-bold text-center text-2xl md:text-3xl">准备开始</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 控制按钮组（放在圆形下方） -->
+        <div class="flex justify-center space-x-4 mb-2">
+            <button id="start-btn" class="bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all flex items-center space-x-2">
+                <i class="fa fa-play"></i>
+                <span>开始</span>
+            </button>
+            <button id="pause-btn" class="bg-dark/10 hover:bg-dark/20 text-dark px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all flex items-center space-x-2 hidden">
+                <i class="fa fa-pause"></i>
+                <span>暂停</span>
+            </button>
+            <button id="reset-btn" class="bg-dark/10 hover:bg-dark/20 text-dark px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all flex items-center space-x-2">
+                <i class="fa fa-refresh"></i>
+                <span>重置</span>
+            </button>
+        </div>
+        
+        <!-- 当前模式信息（移到圆形下方） -->
+        <section class="max-w-2xl mx-auto bg-white/70 backdrop-blur-sm rounded-xl shadow-md p-6 mb-8 mt-6">
+            <h3 class="text-xl font-bold mb-4 flex items-center">
+                <i class="fa fa-info-circle mr-2 text-primary"></i>
+                <span id="current-mode-title">当前模式：未选择</span>
+            </h3>
+            <div id="current-mode-details" class="text-dark/70">
+                请从上方选择一种呼吸模式开始您的练习
+            </div>
+            <div id="current-mode-personalized-note" class="mt-3 text-sm text-primary/80 hidden">
+                <i class="fa fa-star mr-1"></i>
+                已根据您的测试数据个性化调整
+            </div>
+        </section>
+        
+        <!-- 个性化测试入口 -->
+        <section class="max-w-2xl mx-auto mb-8">
+            <div class="bg-gradient-to-r from-accent/20 to-primary/20 backdrop-blur-sm rounded-xl shadow-md p-6 text-center">
+                <h3 class="text-lg font-bold mb-3 text-dark flex items-center justify-center">
+                    <i class="fa fa-flask mr-2 text-accent"></i>
+                    全世界首个个性化呼吸引导系统
+                </h3>
+                <p class="text-dark/70 mb-4 text-sm">
+                    通过科学测试您的个人呼吸时长，定制专属的呼吸练习方案，让每一次呼吸都更有效
+                </p>
+                <a href="https://zeenzeen.com/breath-test" class="inline-flex items-center space-x-2 bg-accent hover:bg-accent/90 text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all text-base font-medium">
+                    <i class="fa fa-play-circle"></i>
+                    <span>开始呼吸时长测试</span>
+                </a>
+            </div>
+        </section>
+        
+        <!-- 问卷调查引导 -->
+        <section class="max-w-2xl mx-auto mb-12">
+            <div class="bg-gradient-to-r from-accent/10 to-primary/10 rounded-xl p-6 text-center">
+                <div class="flex items-center justify-center mb-4">
+                    <i class="fa fa-clipboard-list text-accent text-2xl mr-3"></i>
+                    <h4 class="text-xl font-bold text-dark">帮助我们改进体验</h4>
+                </div>
+                <p class="text-dark/70 mb-4 text-base">
+                    您的反馈对我们非常重要！请花2-3分钟时间填写体验问卷，帮助我们优化呼吸引导功能。
+                </p>
+                <a href="https://www.wjx.cn/vm/tUA44uM.aspx#" target="_blank" class="inline-flex items-center space-x-2 bg-accent hover:bg-accent/90 text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all text-base font-medium">
+                    <i class="fa fa-external-link-alt"></i>
+                    <span>填写体验问卷</span>
+                </a>
+                <p class="text-xs text-dark/50 mt-3">
+                    <i class="fa fa-shield-alt mr-1"></i>
+                    问卷数据仅用于产品改进，不会泄露您的个人信息
+                </p>
+            </div>
+        </section>
+        
+        <!-- 呼吸模式介绍 -->
+        <section class="max-w-6xl mx-auto mt-16">
+            <h3 class="text-2xl font-bold text-center mb-8">呼吸模式介绍</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 生理性叹息介绍 -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-heartbeat text-primary text-2xl mr-3"></i>
+                        <h4 class="text-xl font-bold text-primary" id="sigh-breathing-title">生理性叹息</h4>
+                    </div>
+                    <p class="text-dark/70 mb-4" id="sigh-breathing-description">生理性叹息是一种快速缓解压力和焦虑的呼吸技巧。双重吸气能快速激活副交感神经系统，带来即时的放松效果。</p>
+                    <div class="bg-primary/10 rounded-lg p-3">
+                        <p class="text-sm font-medium text-primary" id="sigh-breathing-rhythm">节奏：深吸气0.8秒 → 再短吸气0.8秒 → 呼气3.5秒</p>
+                    </div>
+                </div>
+                
+                <!-- 盒式呼吸介绍 -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-cube text-secondary text-2xl mr-3"></i>
+                        <h4 class="text-xl font-bold text-secondary" id="box-breathing-title">盒式呼吸</h4>
+                    </div>
+                    <p class="text-dark/70 mb-4" id="box-breathing-description">盒式呼吸法常用于军队、运动员和专注训练，能稳定心率、平衡紧张感，帮助快速进入冷静、专注的状态。</p>
+                    <div class="bg-secondary/10 rounded-lg p-3">
+                        <p class="text-sm font-medium text-secondary" id="box-breathing-rhythm">节奏：吸气4.0秒 → 屏息4.0秒 → 呼气4.0秒 → 屏息4.0秒</p>
+                    </div>
+                </div>
+                
+                <!-- 4-7-8呼吸法介绍 -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-bed text-accent text-2xl mr-3"></i>
+                        <h4 class="text-xl font-bold text-accent">4-7-8 呼吸法</h4>
+                    </div>
+                    <p class="text-dark/70 mb-4">4-7-8呼吸法有助于放松神经系统，降低焦虑和入睡困难。这种节奏较慢的呼吸方式特别适合放松和睡前使用。</p>
+                    <div class="bg-accent/10 rounded-lg p-3">
+                        <p class="text-sm font-medium text-accent">节奏：吸气4.0秒 → 屏息7.0秒 → 呼气8.0秒</p>
+                    </div>
+                </div>
+                
+                <!-- 共振呼吸介绍 -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-balance-scale text-amber-500 text-2xl mr-3"></i>
+                        <h4 class="text-xl font-bold text-amber-500">共振呼吸</h4>
+                    </div>
+                    <p class="text-dark/70 mb-4">共振呼吸（也称为6次呼吸法）能让心率变异性（HRV）达到最佳状态，帮助情绪稳定，提升注意力。</p>
+                    <div class="bg-amber-100 rounded-lg p-3">
+                        <p class="text-sm font-medium text-amber-700">节奏：吸气5.5秒 → 呼气5.5秒 → 吸气5.5秒</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- 关于模态框 -->
+    <div id="info-modal" class="fixed inset-0 bg-dark/50 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 p-6 transform transition-all">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">关于呼吸引导</h3>
+                <button id="close-info" class="text-dark/50 hover:text-dark">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="space-y-4 text-dark/80">
+                <p>当我们焦虑、压抑、烦躁的时候，呼吸往往会下意识地变得浅而急促。而这种呼吸方式，又会反过来让我们的情绪更加糟糕。</p>
+                
+                <p>这个时候，我们可以通过特定的呼吸练习，主动调节交感神经和副交感神经的平衡。这不仅能缓解当下的情绪，还能进一步提升专注力。</p>
+                
+                <p>同时，特殊的呼吸方式还能帮助肺部更充分地进行气体交换，让身体在氧气利用和能量代谢上保持更平衡、更高效的状态。</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-100">
+                <button id="got-it-btn" class="w-full bg-primary hover:bg-primary/90 text-white py-3 rounded-lg transition-colors">
+                    开始练习
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 设置模态框 -->
+    <div id="settings-modal" class="fixed inset-0 bg-dark/50 backdrop-blur-sm flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto transform transition-all">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6 sticky top-0 bg-white z-10 pb-4">
+                <h3 class="text-xl font-bold">个性化呼吸设置</h3>
+                <button id="close-settings" class="text-dark/50 hover:text-dark p-2 -m-2">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- 说明文字 -->
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                <p class="text-sm text-blue-700">
+                    <i class="fa fa-info-circle mr-2"></i>
+                    请先在<a href="https://zeenzeen.com/breath-test" class="text-primary hover:underline font-medium">"呼吸时长测试"</a>页面完成测试，然后将数据复制粘贴到此处进行导入。导入的数据将用于个性化您的呼吸练习。
+                </p>
+            </div>
+            
+            <!-- 当前数据展示 -->
+            <div class="mb-6">
+                <h4 class="text-lg font-semibold mb-4 text-primary">当前呼吸数据</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-primary/10 rounded-lg p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="font-medium text-primary">平均吸气时间</div>
+                            <button class="edit-data-btn text-primary/70 hover:text-primary transition-colors" data-field="avgInhaleTime">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                        </div>
+                        <div id="avg-inhale-time" class="text-2xl font-bold text-primary">-</div>
+                    </div>
+                    <div class="bg-secondary/10 rounded-lg p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="font-medium text-secondary">平均呼气时间</div>
+                            <button class="edit-data-btn text-secondary/70 hover:text-secondary transition-colors" data-field="avgExhaleTime">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                        </div>
+                        <div id="avg-exhale-time" class="text-2xl font-bold text-secondary">-</div>
+                    </div>
+                    <div class="bg-accent/10 rounded-lg p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="font-medium text-accent">双吸气时第一次吸气时间</div>
+                            <button class="edit-data-btn text-accent/70 hover:text-accent transition-colors" data-field="doubleInhale1Time">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                        </div>
+                        <div id="double-inhale1-time" class="text-2xl font-bold text-accent">-</div>
+                    </div>
+                    <div class="bg-amber-500/10 rounded-lg p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="font-medium text-amber-600">双吸气时第二次吸气时间</div>
+                            <button class="edit-data-btn text-amber-600/70 hover:text-amber-600 transition-colors" data-field="doubleInhale2Time">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                        </div>
+                        <div id="double-inhale2-time" class="text-2xl font-bold text-amber-600">-</div>
+                    </div>
+                    <div class="bg-green-500/10 rounded-lg p-4 sm:col-span-2">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="font-medium text-green-600">双吸气时呼气时间</div>
+                            <button class="edit-data-btn text-green-600/70 hover:text-green-600 transition-colors" data-field="doubleExhaleTime">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                        </div>
+                        <div id="double-exhale-time" class="text-2xl font-bold text-green-600">-</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 数据导入区域 -->
+            <div class="mb-6">
+                <h4 class="text-lg font-semibold mb-4 text-dark">数据导入</h4>
+                <div class="space-y-3">
+                    <a href="https://zeenzeen.com/breath-test" target="_blank" class="w-full bg-gradient-to-r from-accent to-primary hover:from-accent/90 hover:to-primary/90 text-white py-3 rounded-lg transition-colors flex items-center justify-center space-x-2 font-medium">
+                        <i class="fa fa-flask"></i>
+                        <span>前往呼吸时长测试</span>
+                        <i class="fa fa-external-link text-sm"></i>
+                    </a>
+                    <div class="border-t border-gray-200 my-3"></div>
+                    <button id="import-all-btn" class="w-full bg-primary hover:bg-primary/90 text-white py-3 rounded-lg transition-colors flex items-center justify-center space-x-2">
+                        <i class="fa fa-download"></i>
+                        <span>导入全部数据</span>
+                    </button>
+                    <button id="import-round1-btn" class="w-full bg-secondary hover:bg-secondary/90 text-white py-3 rounded-lg transition-colors flex items-center justify-center space-x-2">
+                        <i class="fa fa-download"></i>
+                        <span>仅导入第一轮数据</span>
+                    </button>
+                    <button id="import-round2-btn" class="w-full bg-accent hover:bg-accent/90 text-white py-3 rounded-lg transition-colors flex items-center justify-center space-x-2">
+                        <i class="fa fa-download"></i>
+                        <span>仅导入第二轮数据</span>
+                    </button>
+                    <button id="reset-all-data-btn" class="w-full bg-gray-500 hover:bg-gray-600 text-white py-3 rounded-lg transition-colors flex items-center justify-center space-x-2">
+                        <i class="fa fa-trash"></i>
+                        <span>重置全部数据</span>
+                    </button>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+    </div>
+    
+    <!-- 页脚 -->
+    <footer class="bg-dark/5 py-6">
+        <div class="container mx-auto px-4 text-center text-dark/50 text-sm">
+            <p>&copy; 2025 择恩. 保留所有权利. | <a href="https://beian.miit.gov.cn/" target="_blank" class="hover:underline">粤ICP备2025407260号</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // 呼吸模式配置 - 新增呼吸方式（鼻子/嘴巴）
+        const breathingModes = {
+            sigh: {
+                name: "生理性叹息",
+                steps: [
+                    { action: "吸气", duration: 0.8, color: "#3B82F6", method: "nose" },
+                    { action: "再吸气", duration: 0.8, color: "#3B82F6", method: "nose", special: "double_inhale" },
+                    { action: "呼气", duration: 3.5, color: "#3B82F6", method: "mouth" }
+                ],
+                description: "生理性叹息是一种快速缓解压力和焦虑的呼吸技巧。先用鼻子快速吸气到最大容量，再短吸一口气，最后用嘴巴缓慢呼气。这种双重吸气能快速激活副交感神经系统，带来即时的放松效果。",
+                personalized: true
+            },
+            box: {
+                name: "盒式呼吸",
+                steps: [
+                    { action: "吸气", duration: 4.0, color: "#10B981", method: "nose" },
+                    { action: "屏息", duration: 4.0, color: "#10B981", method: "hold" },
+                    { action: "呼气", duration: 4.0, color: "#10B981", method: "mouth" },
+                    { action: "屏息", duration: 4.0, color: "#10B981", method: "hold" }
+                ],
+                description: "盒式呼吸法常用于军队、运动员和专注训练，能稳定心率、平衡紧张感，帮助快速进入冷静、专注的状态。按照吸气4秒、屏息4秒、呼气4秒、再屏息4秒的节奏循环。",
+                personalized: true
+            },
+            478: {
+                name: "4-7-8 呼吸法",
+                steps: [
+                    { action: "吸气", duration: 4.0, color: "#8B5CF6", method: "nose" },
+                    { action: "屏息", duration: 7.0, color: "#8B5CF6", method: "hold" },
+                    { action: "呼气", duration: 8.0, color: "#8B5CF6", method: "mouth" }
+                ],
+                description: "4-7-8呼吸法有助于放松神经系统，降低焦虑和入睡困难。这种节奏较慢的呼吸方式特别适合放松和睡前使用，按照吸气4秒、屏息7秒、呼气8秒的节奏循环。"
+            },
+            resonance: {
+                name: "共振呼吸",
+                steps: [
+                    { action: "吸气", duration: 5.5, color: "#F59E0B", method: "nose" },
+                    { action: "呼气", duration: 5.5, color: "#F59E0B", method: "mouth" }
+                ],
+                description: "共振呼吸（也称为6次呼吸法）能让心率变异性（HRV）达到最佳状态，帮助情绪稳定，提升注意力。按照吸气5.5秒、呼气5.5秒的节奏循环，每分钟约6次呼吸。"
+            }
+        };
+        
+        // 全局状态
+        let currentMode = null;
+        let isRunning = false;
+        let currentStep = 0;
+        let currentTime = 0;
+        let interval = null;
+        let totalTime = 0;
+        // 调整最小和最大缩放比例（最小增大两倍）
+        const MIN_SCALE = 0.6;   // 之前是0.3，现在增大两倍
+        const MAX_SCALE = 1.0;
+        
+        // 个性化呼吸数据存储
+        let personalizedData = {
+            avgInhaleTime: null,
+            avgExhaleTime: null,
+            doubleInhale1Time: null,
+            doubleInhale2Time: null,
+            doubleExhaleTime: null
+        };
+        
+        // DOM 元素
+        const circle = document.getElementById('breathing-circle');
+        const breathText = document.getElementById('breath-text');
+        const breathIcon = document.getElementById('breath-icon');
+        const timerDisplay = document.getElementById('timer-display');
+        const startBtn = document.getElementById('start-btn');
+        const pauseBtn = document.getElementById('pause-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const modeSelect = document.getElementById('breathing-mode-select');
+        const currentModeTitle = document.getElementById('current-mode-title');
+        const currentModeDetails = document.getElementById('current-mode-details');
+        const infoBtn = document.getElementById('info-btn');
+        const infoModal = document.getElementById('info-modal');
+        const closeInfo = document.getElementById('close-info');
+        const gotItBtn = document.getElementById('got-it-btn');
+        
+        // 设置相关DOM元素
+        const settingsBtn = document.getElementById('settings-btn');
+        const settingsModal = document.getElementById('settings-modal');
+        const closeSettings = document.getElementById('close-settings');
+        const importAllBtn = document.getElementById('import-all-btn');
+        const importRound1Btn = document.getElementById('import-round1-btn');
+        const importRound2Btn = document.getElementById('import-round2-btn');
+        const resetAllDataBtn = document.getElementById('reset-all-data-btn');
+        
+        // 数据展示元素
+        const avgInhaleTime = document.getElementById('avg-inhale-time');
+        const avgExhaleTime = document.getElementById('avg-exhale-time');
+        const doubleInhale1Time = document.getElementById('double-inhale1-time');
+        const doubleInhale2Time = document.getElementById('double-inhale2-time');
+        const doubleExhaleTime = document.getElementById('double-exhale-time');
+        
+        // 初始化
+        function init() {
+            // 绑定事件监听
+            startBtn.addEventListener('click', startBreathing);
+            pauseBtn.addEventListener('click', pauseBreathing);
+            resetBtn.addEventListener('click', resetBreathing);
+            infoBtn.addEventListener('click', () => infoModal.classList.remove('hidden'));
+            closeInfo.addEventListener('click', () => infoModal.classList.add('hidden'));
+            gotItBtn.addEventListener('click', () => infoModal.classList.add('hidden'));
+            
+            // 设置相关事件监听
+            settingsBtn.addEventListener('click', () => {
+                settingsModal.classList.remove('hidden');
+                updateSettingsDisplay();
+            });
+            closeSettings.addEventListener('click', () => settingsModal.classList.add('hidden'));
+            importAllBtn.addEventListener('click', () => importData('all'));
+            importRound1Btn.addEventListener('click', () => importData('round1'));
+            importRound2Btn.addEventListener('click', () => importData('round2'));
+            resetAllDataBtn.addEventListener('click', resetAllData);
+            
+            // 编辑按钮事件监听
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('.edit-data-btn')) {
+                    const button = e.target.closest('.edit-data-btn');
+                    const field = button.getAttribute('data-field');
+                    editDataField(field);
+                }
+            });
+            
+            // 下拉选择框事件监听
+            modeSelect.addEventListener('change', (e) => {
+                selectMode(e.target.value);
+            });
+            
+            // 默认选择生理性叹息
+            selectMode('sigh');
+            
+            // 从本地存储加载个性化数据
+            loadPersonalizedData();
+            
+            // 更新盒式呼吸介绍文案
+            updateBoxBreathingDescription();
+            
+            // 更新生理性叹息介绍文案
+            updateSighBreathingDescription();
+        }
+        
+        // 生成个性化盒式呼吸模式
+        function generatePersonalizedBoxBreathing() {
+            if (!personalizedData.avgInhaleTime) {
+                return breathingModes.box; // 如果没有个性化数据，返回默认模式
+            }
+            
+            // 使用吸气时间作为基础时间
+            const baseTime = personalizedData.avgInhaleTime;
+            
+            return {
+                name: "个性化盒式呼吸",
+                steps: [
+                    { action: "吸气", duration: baseTime, color: "#10B981", method: "nose" },
+                    { action: "屏息", duration: baseTime, color: "#10B981", method: "hold" },
+                    { action: "呼气", duration: baseTime, color: "#10B981", method: "mouth" },
+                    { action: "屏息", duration: baseTime, color: "#10B981", method: "hold" }
+                ],
+                description: `个性化盒式呼吸法，基于您的吸气时间调整。节奏：吸气${baseTime}秒 → 屏息${baseTime}秒 → 呼气${baseTime}秒 → 屏息${baseTime}秒。`,
+                personalized: true
+            };
+        }
+        
+        // 生成个性化生理性叹息模式
+        function generatePersonalizedSighBreathing() {
+            if (!personalizedData.doubleInhale1Time || !personalizedData.doubleInhale2Time || !personalizedData.doubleExhaleTime) {
+                return breathingModes.sigh; // 如果没有个性化数据，返回默认模式
+            }
+            
+            return {
+                name: "个性化生理性叹息",
+                steps: [
+                    { action: "吸气", duration: personalizedData.doubleInhale1Time, color: "#3B82F6", method: "nose" },
+                    { action: "再吸气", duration: personalizedData.doubleInhale2Time, color: "#3B82F6", method: "nose", special: "double_inhale" },
+                    { action: "呼气", duration: personalizedData.doubleExhaleTime, color: "#3B82F6", method: "mouth" }
+                ],
+                description: `个性化生理性叹息，基于您的测试数据调整。节奏：吸气${personalizedData.doubleInhale1Time}秒 → 再吸气${personalizedData.doubleInhale2Time}秒 → 呼气${personalizedData.doubleExhaleTime}秒。`,
+                personalized: true
+            };
+        }
+        
+        // 选择呼吸模式
+        function selectMode(mode) {
+            if (isRunning) return;
+            
+            currentMode = mode;
+            currentStep = 0;
+            currentTime = 0;
+            
+            // 更新下拉选择框
+            modeSelect.value = mode;
+            
+            // 获取当前模式配置（如果有个性化数据，使用个性化版本）
+            let currentModeConfig = breathingModes[mode];
+            if (mode === 'box' && personalizedData.avgInhaleTime) {
+                currentModeConfig = generatePersonalizedBoxBreathing();
+            } else if (mode === 'sigh' && personalizedData.doubleInhale1Time && personalizedData.doubleInhale2Time && personalizedData.doubleExhaleTime) {
+                currentModeConfig = generatePersonalizedSighBreathing();
+            }
+            
+            // 更新模式信息
+            currentModeTitle.textContent = `当前模式：${currentModeConfig.name}`;
+            currentModeDetails.innerHTML = `
+                <div class="mb-2 font-medium">呼吸节奏：</div>
+                <div class="mb-3 pl-4 space-y-1">
+                    ${currentModeConfig.steps.map(step => 
+                        `<div class="flex items-center">
+                            <span class="w-2 h-2 rounded-full bg-${getColorClass(step.color)} mr-2"></span>
+                            ${step.action} ${step.duration}秒 
+                            <span class="ml-2 text-xs opacity-70">
+                                ${step.method === 'nose' ? '<i class="fa fa-nose"></i> 用鼻子' : 
+                                  step.method === 'mouth' ? '<i class="fa fa-mouth-open"></i> 用嘴巴' : 
+                                  '<i class="fa fa-pause"></i> 屏息'}
+                            </span>
+                        </div>`
+                    ).join('')}
+                </div>
+                <div>${currentModeConfig.description}</div>
+            `;
+            
+            // 显示或隐藏个性化提示
+            const personalizedNote = document.getElementById('current-mode-personalized-note');
+            if ((mode === 'box' && personalizedData.avgInhaleTime) ||
+                (mode === 'sigh' && personalizedData.doubleInhale1Time && personalizedData.doubleInhale2Time && personalizedData.doubleExhaleTime)) {
+                personalizedNote.classList.remove('hidden');
+            } else {
+                personalizedNote.classList.add('hidden');
+            }
+            
+            // 重置圆圈样式
+            resetCircle();
+        }
+        
+        // 获取颜色类名
+        function getColorClass(color) {
+            switch(color) {
+                case "#3B82F6": return "blue-500";
+                case "#10B981": return "emerald-500";
+                case "#8B5CF6": return "violet-500";
+                case "#F59E0B": return "amber-500";
+                default: return "blue-500";
+            }
+        }
+        
+        // 获取呼吸方式图标
+        function getBreathIcon(method, color) {
+            switch(method) {
+                case "nose":
+                    return `<svg t="1759117384740" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="15201" width="64" height="64" style="color: white; fill: white;">
+                        <path d="M495.9232 805.49888q-1.5872 13.0048-11.42784 21.68832-9.78944 8.64256-22.77376 8.64256-2.42688 0-4.23936-0.24576l-89.9072-10.55744q-48.18944-5.69344-87.3472-33.56672-39.17824-27.88352-60.23168-71.48544-21.16608-43.64288-18.69824-91.63776 2.47808-47.99488 28.01664-89.1904l241.0496-390.07232q7.4752-12.25728 21.44256-15.54432 13.86496-3.26656 25.91744 4.1984 12.26752 7.4752 15.54432 21.43232 3.26656 13.8752-4.23936 26.0096l-241.2032 390.144q-16.18944 26.19392-17.75616 56.576-1.56672 30.38208 11.83744 58.09152 13.39392 27.6992 38.21568 45.3632 24.81152 17.64352 55.3984 21.25824l90.2144 10.5984q14.08 1.7408 22.90688 12.82048 8.88832 11.1616 7.29088 25.32352l-0.02048 0.1536z m277.47328-51.968Q754.31936 788.48 722.15552 810.2912q-32.9728 22.35392-67.0208 22.35392-0.96256 0-2.42688-0.08192l-0.64512-0.03072h-0.33792l-0.32768-0.01024q-25.14944-1.05472-44.99456-14.91968-19.6608-13.74208-30.17728-37.35552-19.10784-42.98752-69.69344-55.62368-16.77312-4.1984-35.15392-4.56704-9.48224-0.2048-16.05632 0.53248-14.04928 1.59744-25.21088-7.168-11.20256-8.8064-12.9536-22.92736-1.75104-14.19264 7.04512-25.40544 8.76544-11.1616 22.92736-12.91264 20.69504-2.56 44.544 0 28.18048 3.03104 53.48352 12.6976 66.46784 25.36448 93.99296 87.35744 4.8128 10.8544 14.78656 11.43808h1.19808q12.92288 0 28.27264-10.27072 18.18624-12.15488 29.46048-32.9216 11.91936-21.88288 11.80672-46.8992-0.1536-36.84352-27.05408-75.08992-8.2944-11.66336-5.8368-25.78432 2.43712-13.98784 14.0288-22.24128 11.66336-8.31488 25.78432-5.84704 13.98784 2.43712 22.29248 14.11072 33.37216 47.42144 38.64576 98.0992 5.34528 51.42528-19.10784 96.6656l-0.03072 0.0512z" p-id="15202"></path>
+                    </svg>`;
+                case "mouth":
+                    return `<svg t="1759117276126" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="5247" width="64" height="64" style="color: white; fill: white;">
+                        <path d="M863.1 484.1L697.9 318.9c-51.4-51.4-133.2-54.2-187.9-8.6-24.9-20.5-55.8-31.6-88.5-31.6-37.3 0-72.3 14.5-98.7 40.9l-0.8 0.8-161.2 163.8c-4.6 4.6-5.6 11.7-2.6 17.5 42.1 80.6 93.2 142 151.7 182.6 59 41 127.1 61.7 202.2 61.7s143.1-20.8 202.2-61.7c58.5-40.6 109.5-102 151.7-182.6 2.9-5.9 1.8-13-2.9-17.6z m-353 41.7c-77.4 0-140.1-13.9-140.1-31.1s62.7-31.1 140.1-31.1 140.1 13.9 140.1 31.1-62.8 31.1-140.1 31.1z" p-id="5248"></path>
+                    </svg>`;
+                case "hold":
+                    return `<i class="fa fa-pause" style="color: white"></i>`;
+                default:
+                    return `<svg t="1759117384740" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="15201" width="64" height="64" style="color: white; fill: white;">
+                        <path d="M495.9232 805.49888q-1.5872 13.0048-11.42784 21.68832-9.78944 8.64256-22.77376 8.64256-2.42688 0-4.23936-0.24576l-89.9072-10.55744q-48.18944-5.69344-87.3472-33.56672-39.17824-27.88352-60.23168-71.48544-21.16608-43.64288-18.69824-91.63776 2.47808-47.99488 28.01664-89.1904l241.0496-390.07232q7.4752-12.25728 21.44256-15.54432 13.86496-3.26656 25.91744 4.1984 12.26752 7.4752 15.54432 21.43232 3.26656 13.8752-4.23936 26.0096l-241.2032 390.144q-16.18944 26.19392-17.75616 56.576-1.56672 30.38208 11.83744 58.09152 13.39392 27.6992 38.21568 45.3632 24.81152 17.64352 55.3984 21.25824l90.2144 10.5984q14.08 1.7408 22.90688 12.82048 8.88832 11.1616 7.29088 25.32352l-0.02048 0.1536z m277.47328-51.968Q754.31936 788.48 722.15552 810.2912q-32.9728 22.35392-67.0208 22.35392-0.96256 0-2.42688-0.08192l-0.64512-0.03072h-0.33792l-0.32768-0.01024q-25.14944-1.05472-44.99456-14.91968-19.6608-13.74208-30.17728-37.35552-19.10784-42.98752-69.69344-55.62368-16.77312-4.1984-35.15392-4.56704-9.48224-0.2048-16.05632 0.53248-14.04928 1.59744-25.21088-7.168-11.20256-8.8064-12.9536-22.92736-1.75104-14.19264 7.04512-25.40544 8.76544-11.1616 22.92736-12.91264 20.69504-2.56 44.544 0 28.18048 3.03104 53.48352 12.6976 66.46784 25.36448 93.99296 87.35744 4.8128 10.8544 14.78656 11.43808h1.19808q12.92288 0 28.27264-10.27072 18.18624-12.15488 29.46048-32.9216 11.91936-21.88288 11.80672-46.8992-0.1536-36.84352-27.05408-75.08992-8.2944-11.66336-5.8368-25.78432 2.43712-13.98784 14.0288-22.24128 11.66336-8.31488 25.78432-5.84704 13.98784 2.43712 22.29248 14.11072 33.37216 47.42144 38.64576 98.0992 5.34528 51.42528-19.10784 96.6656l-0.03072 0.0512z" p-id="15202"></path>
+                    </svg>`;
+            }
+        }
+        
+        // 开始呼吸练习
+        function startBreathing() {
+            if (!currentMode || isRunning) return;
+            
+            isRunning = true;
+            startBtn.classList.add('hidden');
+            pauseBtn.classList.remove('hidden');
+            
+            // 开始第一个步骤
+            startStep(currentStep);
+        }
+        
+        // 暂停呼吸练习
+        function pauseBreathing() {
+            if (!isRunning) return;
+            
+            isRunning = false;
+            clearInterval(interval);
+            startBtn.classList.remove('hidden');
+            pauseBtn.classList.add('hidden');
+            breathText.textContent = "已暂停";
+        }
+        
+        // 重置呼吸练习
+        function resetBreathing() {
+            isRunning = false;
+            clearInterval(interval);
+            currentStep = 0;
+            currentTime = 0;
+            totalTime = 0;
+            
+            startBtn.classList.remove('hidden');
+            pauseBtn.classList.add('hidden');
+            
+            resetCircle();
+            breathText.textContent = "准备开始";
+            breathIcon.innerHTML = `<svg t="1759117384740" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="15201" width="64" height="64" style="color: white; fill: white;">
+                <path d="M495.9232 805.49888q-1.5872 13.0048-11.42784 21.68832-9.78944 8.64256-22.77376 8.64256-2.42688 0-4.23936-0.24576l-89.9072-10.55744q-48.18944-5.69344-87.3472-33.56672-39.17824-27.88352-60.23168-71.48544-21.16608-43.64288-18.69824-91.63776 2.47808-47.99488 28.01664-89.1904l241.0496-390.07232q7.4752-12.25728 21.44256-15.54432 13.86496-3.26656 25.91744 4.1984 12.26752 7.4752 15.54432 21.43232 3.26656 13.8752-4.23936 26.0096l-241.2032 390.144q-16.18944 26.19392-17.75616 56.576-1.56672 30.38208 11.83744 58.09152 13.39392 27.6992 38.21568 45.3632 24.81152 17.64352 55.3984 21.25824l90.2144 10.5984q14.08 1.7408 22.90688 12.82048 8.88832 11.1616 7.29088 25.32352l-0.02048 0.1536z m277.47328-51.968Q754.31936 788.48 722.15552 810.2912q-32.9728 22.35392-67.0208 22.35392-0.96256 0-2.42688-0.08192l-0.64512-0.03072h-0.33792l-0.32768-0.01024q-25.14944-1.05472-44.99456-14.91968-19.6608-13.74208-30.17728-37.35552-19.10784-42.98752-69.69344-55.62368-16.77312-4.1984-35.15392-4.56704-9.48224-0.2048-16.05632 0.53248-14.04928 1.59744-25.21088-7.168-11.20256-8.8064-12.9536-22.92736-1.75104-14.19264 7.04512-25.40544 8.76544-11.1616 22.92736-12.91264 20.69504-2.56 44.544 0 28.18048 3.03104 53.48352 12.6976 66.46784 25.36448 93.99296 87.35744 4.8128 10.8544 14.78656 11.43808h1.19808q12.92288 0 28.27264-10.27072 18.18624-12.15488 29.46048-32.9216 11.91936-21.88288 11.80672-46.8992-0.1536-36.84352-27.05408-75.08992-8.2944-11.66336-5.8368-25.78432 2.43712-13.98784 14.0288-22.24128 11.66336-8.31488 25.78432-5.84704 13.98784 2.43712 22.29248 14.11072 33.37216 47.42144 38.64576 98.0992 5.34528 51.42528-19.10784 96.6656l-0.03072 0.0512z" p-id="15202"></path>
+            </svg>`;
+            timerDisplay.textContent = "0";
+        }
+        
+        // 重置圆圈样式
+        function resetCircle() {
+            if (!currentMode) return;
+            
+            // 获取当前模式配置（如果有个性化数据，使用个性化版本）
+            let mode = breathingModes[currentMode];
+            if (currentMode === 'box' && personalizedData.avgInhaleTime) {
+                mode = generatePersonalizedBoxBreathing();
+            } else if (currentMode === 'sigh' && personalizedData.doubleInhale1Time && personalizedData.doubleInhale2Time && personalizedData.doubleExhaleTime) {
+                mode = generatePersonalizedSighBreathing();
+            }
+            
+            circle.style.transform = `scale(${MIN_SCALE})`;
+            circle.style.backgroundColor = `${mode.steps[0].color}20`;
+            circle.style.borderColor = `${mode.steps[0].color}30`;
+            breathText.style.color = 'white';
+        }
+        
+        // 开始当前步骤
+        function startStep(stepIndex) {
+            // 获取当前模式配置（如果有个性化数据，使用个性化版本）
+            let mode = breathingModes[currentMode];
+            if (currentMode === 'box' && personalizedData.avgInhaleTime) {
+                mode = generatePersonalizedBoxBreathing();
+            } else if (currentMode === 'sigh' && personalizedData.doubleInhale1Time && personalizedData.doubleInhale2Time && personalizedData.doubleExhaleTime) {
+                mode = generatePersonalizedSighBreathing();
+            }
+            const step = mode.steps[stepIndex];
+            
+            // 更新UI
+            breathIcon.innerHTML = getBreathIcon(step.method, step.color);
+            circle.style.backgroundColor = `${step.color}20`;
+            circle.style.borderColor = `${step.color}30`;
+            breathText.style.color = 'white';
+            
+            currentTime = 0;
+            
+            // 设置定时器
+            interval = setInterval(() => {
+                currentTime += 0.1;
+                totalTime += 0.1;
+                
+                // 更新总时间显示（取整）
+                timerDisplay.textContent = Math.floor(totalTime);
+                
+                // 计算剩余时间并更新文字显示
+                const remainingTime = (step.duration - currentTime).toFixed(1);
+                let actionText = step.action;
+                if (step.method === 'nose') {
+                    actionText = step.action === '再吸气' ? '鼻子再吸气' : '鼻子吸气';
+                } else if (step.method === 'mouth') {
+                    actionText = '嘴巴呼气';
+                } else if (step.method === 'hold') {
+                    actionText = '屏息';
+                }
+                breathText.textContent = `${actionText} ${remainingTime}秒`;
+                
+                // 根据步骤类型更新圆圈大小
+                if (step.action === "吸气") {
+                    // 吸气：从MIN_SCALE到MAX_SCALE
+                    const scale = MIN_SCALE + ((MAX_SCALE - MIN_SCALE) * (currentTime / step.duration));
+                    circle.style.transform = `scale(${scale})`;
+                } else if (step.action === "再吸气") {
+                    // 再吸气：从MAX_SCALE到更大的尺度
+                    const doubleInhaleScale = MAX_SCALE + 0.2; // 比正常吸气更大
+                    const scale = MAX_SCALE + ((doubleInhaleScale - MAX_SCALE) * (currentTime / step.duration));
+                    circle.style.transform = `scale(${scale})`;
+                } else if (step.action === "呼气") {
+                    // 呼气：从当前大小到MIN_SCALE
+                    // 如果是生理性叹息的呼气，从第二次吸气的最大尺寸开始
+                    let startScale;
+                    if (currentMode === 'sigh') {
+                        startScale = MAX_SCALE + 0.2; // 从第二次吸气的最大尺寸开始
+                    } else {
+                        startScale = MAX_SCALE;
+                    }
+                    const scale = startScale - ((startScale - MIN_SCALE) * (currentTime / step.duration));
+                    circle.style.transform = `scale(${scale})`;
+                }
+                // 屏息：保持当前大小，不需要改变
+                
+                // 步骤结束，进入下一个步骤
+                if (currentTime >= step.duration) {
+                    clearInterval(interval);
+                    currentStep = (stepIndex + 1) % mode.steps.length;
+                    startStep(currentStep);
+                }
+            }, 100); // 每100ms更新一次
+        }
+        
+        // 更新设置显示
+        function updateSettingsDisplay() {
+            avgInhaleTime.textContent = personalizedData.avgInhaleTime ? personalizedData.avgInhaleTime + '秒' : '-';
+            avgExhaleTime.textContent = personalizedData.avgExhaleTime ? personalizedData.avgExhaleTime + '秒' : '-';
+            doubleInhale1Time.textContent = personalizedData.doubleInhale1Time ? personalizedData.doubleInhale1Time + '秒' : '-';
+            doubleInhale2Time.textContent = personalizedData.doubleInhale2Time ? personalizedData.doubleInhale2Time + '秒' : '-';
+            doubleExhaleTime.textContent = personalizedData.doubleExhaleTime ? personalizedData.doubleExhaleTime + '秒' : '-';
+        }
+        
+        // 导入数据
+        function importData(type) {
+            // 创建输入框让用户粘贴数据
+            const input = document.createElement('textarea');
+            input.placeholder = '请粘贴从"呼吸时长测试"页面复制的数据...';
+            input.style.width = '100%';
+            input.style.height = '120px';
+            input.style.marginBottom = '10px';
+            input.style.padding = '10px';
+            input.style.border = '1px solid #ccc';
+            input.style.borderRadius = '5px';
+            
+            // 创建确认和取消按钮
+            const buttonContainer = document.createElement('div');
+            buttonContainer.style.display = 'flex';
+            buttonContainer.style.gap = '10px';
+            buttonContainer.style.justifyContent = 'flex-end';
+            
+            const confirmBtn = document.createElement('button');
+            confirmBtn.textContent = '确认导入';
+            confirmBtn.className = 'bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg transition-colors';
+            
+            const cancelBtn = document.createElement('button');
+            cancelBtn.textContent = '取消';
+            cancelBtn.className = 'bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors';
+            
+            buttonContainer.appendChild(confirmBtn);
+            buttonContainer.appendChild(cancelBtn);
+            
+            // 创建模态框内容
+            const modalContent = document.createElement('div');
+            modalContent.className = 'bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 p-6';
+            modalContent.innerHTML = `
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold">导入${type === 'all' ? '全部' : type === 'round1' ? '第一轮' : '第二轮'}数据</h3>
+                    <button id="close-import" class="text-dark/50 hover:text-dark">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+            `;
+            
+            modalContent.appendChild(input);
+            modalContent.appendChild(buttonContainer);
+            
+            // 创建导入模态框
+            const importModal = document.createElement('div');
+            importModal.className = 'fixed inset-0 bg-dark/50 backdrop-blur-sm flex items-center justify-center z-50';
+            importModal.appendChild(modalContent);
+            document.body.appendChild(importModal);
+            
+            // 事件监听
+            const closeImportBtn = modalContent.querySelector('#close-import');
+            closeImportBtn.addEventListener('click', () => {
+                document.body.removeChild(importModal);
+            });
+            
+            cancelBtn.addEventListener('click', () => {
+                document.body.removeChild(importModal);
+            });
+            
+            confirmBtn.addEventListener('click', () => {
+                const data = input.value.trim();
+                if (data) {
+                    parseAndImportData(data, type);
+                    document.body.removeChild(importModal);
+                } else {
+                    showErrorMessage('请输入数据');
+                }
+            });
+            
+            // 点击背景关闭
+            importModal.addEventListener('click', (e) => {
+                if (e.target === importModal) {
+                    document.body.removeChild(importModal);
+                }
+            });
+        }
+        
+        // 解析和导入数据
+        function parseAndImportData(data, type) {
+            try {
+                const lines = data.split('\n');
+                let foundData = false;
+                
+                for (const line of lines) {
+                    const trimmedLine = line.trim();
+                    
+                    if (type === 'all') {
+                        // 解析全部数据 - 匹配breath-test.html的导出格式
+                        if (trimmedLine.includes('吸气时间：') && !trimmedLine.includes('第一次') && !trimmedLine.includes('第二次')) {
+                            const match = trimmedLine.match(/吸气时间：(\d+\.?\d*)秒/);
+                            if (match) {
+                                personalizedData.avgInhaleTime = parseFloat(match[1]);
+                                foundData = true;
+                            }
+                        } else if (trimmedLine.includes('呼气时间：') && !trimmedLine.includes('第一次') && !trimmedLine.includes('第二次') && !trimmedLine.includes('双吸气')) {
+                            const match = trimmedLine.match(/呼气时间：(\d+\.?\d*)秒/);
+                            if (match) {
+                                personalizedData.avgExhaleTime = parseFloat(match[1]);
+                                foundData = true;
+                            }
+                        } else if (trimmedLine.includes('第一次吸气时间：')) {
+                            const match = trimmedLine.match(/第一次吸气时间：(\d+\.?\d*)秒/);
+                            if (match) {
+                                personalizedData.doubleInhale1Time = parseFloat(match[1]);
+                                foundData = true;
+                            }
+                        } else if (trimmedLine.includes('第二次吸气时间：')) {
+                            const match = trimmedLine.match(/第二次吸气时间：(\d+\.?\d*)秒/);
+                            if (match) {
+                                personalizedData.doubleInhale2Time = parseFloat(match[1]);
+                                foundData = true;
+                            }
+                        } else if (trimmedLine.includes('双吸气呼气时间：')) {
+                            const match = trimmedLine.match(/双吸气呼气时间：(\d+\.?\d*)秒/);
+                            if (match) {
+                                personalizedData.doubleExhaleTime = parseFloat(match[1]);
+                                foundData = true;
+                            }
+                        }
+                    } else if (type === 'round1') {
+                        // 解析第一轮数据 - 匹配"第一轮测试平均值"格式
+                        if (trimmedLine.includes('吸气时间：')) {
+                            const match = trimmedLine.match(/吸气时间：(\d+\.?\d*)秒/);
+                            if (match) {
+                                personalizedData.avgInhaleTime = parseFloat(match[1]);
+                                foundData = true;
+                            }
+                        } else if (trimmedLine.includes('呼气时间：')) {
+                            const match = trimmedLine.match(/呼气时间：(\d+\.?\d*)秒/);
+                            if (match) {
+                                personalizedData.avgExhaleTime = parseFloat(match[1]);
+                                foundData = true;
+                            }
+                        }
+                    } else if (type === 'round2') {
+                        // 解析第二轮数据 - 匹配"第二轮测试平均值"格式
+                        if (trimmedLine.includes('第一次吸气时间：')) {
+                            const match = trimmedLine.match(/第一次吸气时间：(\d+\.?\d*)秒/);
+                            if (match) {
+                                personalizedData.doubleInhale1Time = parseFloat(match[1]);
+                                foundData = true;
+                            }
+                        } else if (trimmedLine.includes('第二次吸气时间：')) {
+                            const match = trimmedLine.match(/第二次吸气时间：(\d+\.?\d*)秒/);
+                            if (match) {
+                                personalizedData.doubleInhale2Time = parseFloat(match[1]);
+                                foundData = true;
+                            }
+                        } else if (trimmedLine.includes('双吸气呼气时间：')) {
+                            const match = trimmedLine.match(/双吸气呼气时间：(\d+\.?\d*)秒/);
+                            if (match) {
+                                personalizedData.doubleExhaleTime = parseFloat(match[1]);
+                                foundData = true;
+                            }
+                        }
+                    }
+                }
+                
+                if (!foundData) {
+                    showErrorMessage('未找到有效的数据格式，请确保复制了正确的测试数据');
+                    return;
+                }
+                
+                // 保存到本地存储
+                savePersonalizedData();
+                updateSettingsDisplay();
+                updateBoxBreathingDescription(); // 更新盒式呼吸介绍文案
+                updateSighBreathingDescription(); // 更新生理性叹息介绍文案
+                
+                // 如果当前选择的是盒式呼吸或生理性叹息，更新当前模式显示
+                if (currentMode === 'box' || currentMode === 'sigh') {
+                    selectMode(currentMode);
+                }
+                
+                showSuccessMessage('数据导入成功！');
+                
+            } catch (error) {
+                console.error('数据解析失败:', error);
+                showErrorMessage('数据格式不正确，请检查复制的数据');
+            }
+        }
+        
+        // 保存个性化数据到本地存储
+        function savePersonalizedData() {
+            localStorage.setItem('personalizedBreathingData', JSON.stringify(personalizedData));
+        }
+        
+        // 从本地存储加载个性化数据
+        function loadPersonalizedData() {
+            const saved = localStorage.getItem('personalizedBreathingData');
+            if (saved) {
+                try {
+                    personalizedData = JSON.parse(saved);
+                } catch (error) {
+                    console.error('加载个性化数据失败:', error);
+                }
+            }
+        }
+        
+        // 编辑数据字段
+        function editDataField(field) {
+            const fieldNames = {
+                'avgInhaleTime': '平均吸气时间',
+                'avgExhaleTime': '平均呼气时间',
+                'doubleInhale1Time': '双吸气时第一次吸气时间',
+                'doubleInhale2Time': '双吸气时第二次吸气时间',
+                'doubleExhaleTime': '双吸气时呼气时间'
+            };
+            
+            const currentValue = personalizedData[field] || '';
+            const fieldName = fieldNames[field];
+            
+            // 创建编辑模态框
+            const editModal = document.createElement('div');
+            editModal.className = 'fixed inset-0 bg-dark/50 backdrop-blur-sm flex items-center justify-center z-50';
+            editModal.innerHTML = `
+                <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold">编辑${fieldName}</h3>
+                        <button id="close-edit" class="text-dark/50 hover:text-dark">
+                            <i class="fa fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-dark mb-2">${fieldName}（秒）</label>
+                        <input type="number" id="edit-value" step="0.1" min="0" max="20" 
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" 
+                               value="${currentValue}" placeholder="请输入数值">
+                        <p class="text-xs text-gray-500 mt-1">请输入0-20之间的数值，支持一位小数</p>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button id="save-edit" class="flex-1 bg-primary hover:bg-primary/90 text-white py-3 rounded-lg transition-colors">
+                            保存
+                        </button>
+                        <button id="cancel-edit" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-3 rounded-lg transition-colors">
+                            取消
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(editModal);
+            
+            // 自动聚焦到输入框
+            const input = editModal.querySelector('#edit-value');
+            input.focus();
+            input.select();
+            
+            // 事件监听
+            const closeEdit = editModal.querySelector('#close-edit');
+            const saveEdit = editModal.querySelector('#save-edit');
+            const cancelEdit = editModal.querySelector('#cancel-edit');
+            
+            const closeModal = () => {
+                document.body.removeChild(editModal);
+            };
+            
+            closeEdit.addEventListener('click', closeModal);
+            cancelEdit.addEventListener('click', closeModal);
+            
+            saveEdit.addEventListener('click', () => {
+                const value = parseFloat(input.value);
+                
+                // 验证输入
+                if (isNaN(value) || value < 0 || value > 20) {
+                    showErrorMessage('请输入0-20之间的有效数值');
+                    return;
+                }
+                
+                // 保存数据
+                personalizedData[field] = value;
+                savePersonalizedData();
+                
+                // 更新显示
+                updateSettingsDisplay();
+                updateBoxBreathingDescription();
+                updateSighBreathingDescription();
+                
+                // 如果当前选择的是盒式呼吸或生理性叹息，更新当前模式显示
+                if (currentMode === 'box' || currentMode === 'sigh') {
+                    selectMode(currentMode);
+                }
+                
+                closeModal();
+                showSuccessMessage(`${fieldName}已更新！`);
+            });
+            
+            // 回车键保存
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    saveEdit.click();
+                }
+            });
+            
+            // 点击背景关闭
+            editModal.addEventListener('click', (e) => {
+                if (e.target === editModal) {
+                    closeModal();
+                }
+            });
+        }
+        
+        // 重置全部数据
+        function resetAllData() {
+            // 创建确认对话框
+            const confirmModal = document.createElement('div');
+            confirmModal.className = 'fixed inset-0 bg-dark/50 backdrop-blur-sm flex items-center justify-center z-50';
+            confirmModal.innerHTML = `
+                <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-red-600">确认重置</h3>
+                        <button id="close-reset-confirm" class="text-dark/50 hover:text-dark">
+                            <i class="fa fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <div class="mb-6">
+                        <p class="text-dark/80 mb-4">您确定要重置所有个性化数据吗？</p>
+                        <p class="text-sm text-gray-600">此操作将清除所有已导入的呼吸测试数据，无法撤销。</p>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button id="confirm-reset" class="flex-1 bg-red-500 hover:bg-red-600 text-white py-3 rounded-lg transition-colors">
+                            确认重置
+                        </button>
+                        <button id="cancel-reset" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-3 rounded-lg transition-colors">
+                            取消
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(confirmModal);
+            
+            // 事件监听
+            const closeResetConfirm = confirmModal.querySelector('#close-reset-confirm');
+            const confirmReset = confirmModal.querySelector('#confirm-reset');
+            const cancelReset = confirmModal.querySelector('#cancel-reset');
+            
+            const closeModal = () => {
+                document.body.removeChild(confirmModal);
+            };
+            
+            closeResetConfirm.addEventListener('click', closeModal);
+            cancelReset.addEventListener('click', closeModal);
+            
+            confirmReset.addEventListener('click', () => {
+                // 重置数据
+                personalizedData = {
+                    avgInhaleTime: null,
+                    avgExhaleTime: null,
+                    doubleInhale1Time: null,
+                    doubleInhale2Time: null,
+                    doubleExhaleTime: null
+                };
+                
+                // 清除本地存储
+                localStorage.removeItem('personalizedBreathingData');
+                
+                // 更新显示
+                updateSettingsDisplay();
+                updateBoxBreathingDescription();
+                updateSighBreathingDescription();
+                
+                // 如果当前选择的是盒式呼吸或生理性叹息，更新当前模式显示
+                if (currentMode === 'box' || currentMode === 'sigh') {
+                    selectMode(currentMode);
+                }
+                
+                closeModal();
+                showSuccessMessage('所有数据已重置！');
+            });
+            
+            // 点击背景关闭
+            confirmModal.addEventListener('click', (e) => {
+                if (e.target === confirmModal) {
+                    closeModal();
+                }
+            });
+        }
+        
+        // 更新盒式呼吸介绍文案
+        function updateBoxBreathingDescription() {
+            const titleElement = document.getElementById('box-breathing-title');
+            const descriptionElement = document.getElementById('box-breathing-description');
+            const rhythmElement = document.getElementById('box-breathing-rhythm');
+            
+            if (personalizedData.avgInhaleTime) {
+                // 有个性化数据时
+                const baseTime = personalizedData.avgInhaleTime;
+                titleElement.textContent = '个性化盒式呼吸';
+                descriptionElement.textContent = '基于您的吸气时间调整的盒式呼吸法，能稳定心率、平衡紧张感，帮助快速稳定情绪、恢复平静状态。';
+                rhythmElement.textContent = `节奏：吸气${baseTime}秒 → 屏息${baseTime}秒 → 呼气${baseTime}秒 → 屏息${baseTime}秒`;
+            } else {
+                // 没有个性化数据时，使用默认文案
+                titleElement.textContent = '盒式呼吸';
+                descriptionElement.textContent = '盒式呼吸法常用于军队、运动员和专注训练，能稳定心率、平衡紧张感，帮助快速进入冷静、专注的状态。';
+                rhythmElement.textContent = '节奏：吸气4.0秒 → 屏息4.0秒 → 呼气4.0秒 → 屏息4.0秒';
+            }
+        }
+        
+        // 更新生理性叹息介绍文案
+        function updateSighBreathingDescription() {
+            const titleElement = document.getElementById('sigh-breathing-title');
+            const descriptionElement = document.getElementById('sigh-breathing-description');
+            const rhythmElement = document.getElementById('sigh-breathing-rhythm');
+            
+            if (personalizedData.doubleInhale1Time && personalizedData.doubleInhale2Time && personalizedData.doubleExhaleTime) {
+                // 有个性化数据时
+                titleElement.textContent = '个性化生理性叹息';
+                descriptionElement.textContent = '基于您的测试数据调整的生理性叹息，能快速激活副交感神经系统，带来即时的放松效果。';
+                rhythmElement.textContent = `节奏：深吸气${personalizedData.doubleInhale1Time}秒 → 再短吸气${personalizedData.doubleInhale2Time}秒 → 呼气${personalizedData.doubleExhaleTime}秒`;
+            } else {
+                // 没有个性化数据时，使用默认文案
+                titleElement.textContent = '生理性叹息';
+                descriptionElement.textContent = '生理性叹息是一种快速缓解压力和焦虑的呼吸技巧。双重吸气能快速激活副交感神经系统，带来即时的放松效果。';
+                rhythmElement.textContent = '节奏：深吸气0.8秒 → 再短吸气0.8秒 → 呼气3.5秒';
+            }
+        }
+        
+        // 显示成功消息
+        function showSuccessMessage(message) {
+            showToast(message, 'success');
+        }
+        
+        // 显示错误消息
+        function showErrorMessage(message) {
+            showToast(message, 'error');
+        }
+        
+        // 显示提示消息
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-4 right-4 z-50 px-6 py-3 rounded-lg shadow-lg text-white font-medium transform transition-all';
+            
+            if (type === 'success') {
+                toast.className += ' bg-green-500';
+            } else if (type === 'error') {
+                toast.className += ' bg-red-500';
+            } else {
+                toast.className += ' bg-blue-500';
+            }
+            
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            // 添加动画
+            setTimeout(() => {
+                toast.style.opacity = '1';
+                toast.style.transform = 'translateX(0)';
+            }, 10);
+            
+            // 3秒后自动移除
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (document.body.contains(toast)) {
+                        document.body.removeChild(toast);
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
